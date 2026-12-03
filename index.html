@@ -120,5 +120,22 @@ $('analyzeBtn').addEventListener('click',makeReport);
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.currentReport||'');alert('Laporan disalin.')}catch(e){alert('Tidak dapat menyalin otomatis. Gunakan Unduh TXT.')}});
 $('downloadBtn').addEventListener('click',()=>{const b=new Blob([window.currentReport||''],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='laporan-analisis-video.txt';a.click();URL.revokeObjectURL(a.href);});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+document.getElementById('subtitleFile').addEventListener('change', async function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  const text = await file.text();
+
+  const cleaned = text
+    .replace(/WEBVTT/g, '')
+    .replace(/^\d+\s*$/gm, '')
+    .replace(/\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}.*/g, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/^\s*$/gm, '');
+
+  document.getElementById('transcript').value = cleaned.trim();
+
+  alert('Subtitle berhasil dimasukkan!');
+});
 </script>
 </body></html>
