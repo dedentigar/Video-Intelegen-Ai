@@ -53,7 +53,9 @@ footer{text-align:center;color:#77849a;font-size:11px;padding:20px}
 <label for="videoDesc">Deskripsi video (opsional)</label>
 <textarea id="videoDesc" placeholder="Tempel deskripsi/caption video jika tersedia..."></textarea>
 <label for="transcript">Transkrip atau ringkasan isi video</label>
-<textarea id="transcript" placeholder="Tempel subtitle/transkrip, atau tuliskan urutan adegan dari awal sampai akhir. Semakin lengkap bahan, semakin tajam analisisnya."></textarea>
+<textarea id="transcript" placeholder="Tempel subtitle/transkrip, atau tuliskan urutan adegan dari awal sampai akhir. Semakin lengkap bahan, semakin tajam analisisnya."></textarea><label for="subtitleFile">Import Subtitle (SRT, VTT, TXT)</label>
+<input type="file" id="subtitleFile" accept=".srt,.vtt,.txt,text/plain">
+<small>Pilih file subtitle dari HP. Teks akan dimasukkan otomatis.</small>
 <div class="hint">Versi awal ini menganalisis bahan yang Anda masukkan di perangkat. Tautan tidak otomatis memberi akses ke seluruh video atau subtitle dari semua platform.</div>
 <button class="primary" id="analyzeBtn">✦ ANALISIS VIDEO</button>
 </section>
