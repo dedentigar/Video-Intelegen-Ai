@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Analisis strategi dan struktur video lintas platform.">
+<link rel="manifest" href="manifest.json">
+<title>Video Intelligence AI</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--text:#f4f6fb;--muted:#aab5c8;--line:#2b3851;--accent:#8b75ff;--accent2:#6d55df;--good:#46d3a2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10172a,#090d18 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 16px 12px;display:flex;align-items:center;gap:12px;max-width:850px;margin:auto}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#9d8bff,#5842c7);display:grid;place-items:center;font-size:23px}
+.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:var(--muted)}
+main{max-width:850px;margin:auto;padding:10px 16px 50px}
+.hero{padding:18px 0 20px}.eyebrow{color:#b6aaff;font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);line-height:1.55;margin:0}
+.card{background:rgba(21,29,48,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 35px #0002}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#dce3f2}
+input,textarea,select{width:100%;border:1px solid #35435e;border-radius:11px;background:#0e1627;color:var(--text);padding:13px;font:inherit;outline:none}
+textarea{min-height:105px;resize:vertical;line-height:1.5}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}
+button{border:0;border-radius:12px;padding:13px 16px;font:700 14px system-ui;cursor:pointer}
+.primary{background:linear-gradient(135deg,#927fff,#624bd5);color:white;width:100%;margin-top:15px}
+.secondary{background:#293650;color:#e8edfa}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-title{font-size:17px;margin:0 0 9px}.muted{color:var(--muted)}
+#report{display:none}.report-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.result{border-top:1px solid var(--line);padding:13px 0}.result h3{font-size:14px;margin:0 0 6px;color:#c9beff}.result p,.result li{color:#d7deeb;line-height:1.55;margin:4px 0}
+.score{font-size:27px;font-weight:800;color:var(--good)}
+.pill{font-size:11px;border:1px solid #3d4b67;border-radius:30px;padding:5px 9px;color:#c6d0e3}
+footer{text-align:center;color:#77849a;font-size:11px;padding:20px}
+@media(max-width:480px){.row{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⌕</div><div class="brand"><strong>VIDEO INTELLIGENCE AI</strong><small>Analyze · Understand · Create</small></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">YOUR VIDEO RESEARCH WORKSPACE</div>
+<h1>Bedah strategi di balik setiap video.</h1>
+<p>Masukkan tautan dan bahan video untuk menyusun laporan judul, hook, storytelling, alur, SEO, dan ide pengembangan konten.</p>
+</section>
+<section class="card">
+<h2 class="section-title">1. Sumber video</h2>
+<label for="videoUrl">Tautan video</label>
+<input id="videoUrl" type="url" placeholder="Tempel link YouTube, TikTok, Instagram, Facebook, dll.">
+<div class="hint" id="platformHint">Platform akan dideteksi dari tautan. Pastikan video dapat diakses secara publik.</div>
+<div class="row">
+<div><label for="videoTitle">Judul video (opsional)</label><input id="videoTitle" placeholder="Masukkan judul video"></div>
+<div><label for="videoPlatform">Platform</label><select id="videoPlatform"><option>Deteksi otomatis</option><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Lainnya</option></select></div>
+</div>
+<label for="videoDesc">Deskripsi video (opsional)</label>
+<textarea id="videoDesc" placeholder="Tempel deskripsi/caption video jika tersedia..."></textarea>
+<label for="transcript">Transkrip atau ringkasan isi video</label>
+<textarea id="transcript" placeholder="Tempel subtitle/transkrip, atau tuliskan urutan adegan dari awal sampai akhir. Semakin lengkap bahan, semakin tajam analisisnya."></textarea>
+<div class="hint">Versi awal ini menganalisis bahan yang Anda masukkan di perangkat. Tautan tidak otomatis memberi akses ke seluruh video atau subtitle dari semua platform.</div>
+<button class="primary" id="analyzeBtn">✦ ANALISIS VIDEO</button>
+</section>
+<section class="card" id="report">
+<div class="report-head"><h2 class="section-title">Laporan analisis</h2><span class="pill">Laporan lokal</span></div>
+<div id="reportContent"></div>
+<div class="row"><button class="secondary" id="copyBtn">Salin laporan</button><button class="secondary" id="downloadBtn">Unduh TXT</button></div>
+</section>
+<section class="card">
+<h2 class="section-title">Tahap pengembangan berikutnya</h2>
+<p class="muted" style="line-height:1.55;margin-bottom:0">Versi berikutnya dapat ditingkatkan dengan pengambilan metadata/transkrip yang didukung platform, analisis AI opsional, pembanding beberapa video, generator naskah original, dan penyimpanan riwayat.</p>
+</section>
+</main>
+<footer>Video Intelligence AI · Prototype v0.1 · Dibuat untuk riset konten</footer>
+<script>
+const $=id=>document.getElementById(id);
+function detectPlatform(url){
+ const u=(url||'').toLowerCase();
+ if(u.includes('youtube.com')||u.includes('youtu.be'))return 'YouTube';
+ if(u.includes('tiktok.com'))return 'TikTok';
+ if(u.includes('instagram.com'))return 'Instagram';
+ if(u.includes('facebook.com')||u.includes('fb.watch'))return 'Facebook';
+ if(u.includes('vimeo.com'))return 'Vimeo';
+ return url?'Platform lain / belum dikenali':'Belum ada tautan';
+}
+$('videoUrl').addEventListener('input',()=>{$('platformHint').textContent='Terdeteksi: '+detectPlatform($('videoUrl').value);});
+function words(s){return (s.toLowerCase().match(/[a-z0-9À-ÿ-]+/gi)||[])}
+function unique(a){return [...new Set(a)]}
+function makeReport(){
+ const url=$('videoUrl').value.trim(), title=$('videoTitle').value.trim(), desc=$('videoDesc').value.trim(), transcript=$('transcript').value.trim();
+ if(!url&&!title&&!desc&&!transcript){alert('Masukkan tautan atau bahan video terlebih dahulu.');return;}
+ const platform=$('videoPlatform').value==='Deteksi otomatis'?detectPlatform(url):$('videoPlatform').value;
+ const all=[title,desc,transcript].filter(Boolean).join(' ');
+ const tokens=words(all), freq={}; tokens.forEach(w=>{if(w.length>3)freq[w]=(freq[w]||0)+1});
+ const keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0]);
+ const sentences=(transcript.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(s=>s.trim()).filter(Boolean);
+ const first=sentences.slice(0,2).join(' ')||'Belum tersedia: tambahkan transkrip bagian pembuka.';
+ const ending=sentences.slice(-2).join(' ')||'Belum tersedia: tambahkan transkrip bagian penutup.';
+ const hasCTA=/subscribe|like|comment|follow|share|komen|ikuti|sukai|bagikan|subscribe/i.test(all);
+ const hasQuestion=/\?/.test(first);
+ const hookScore=transcript?(Math.min(10,4+(hasQuestion?2:0)+(first.length>90?2:0)+(/\b(ternyata|rahasia|mengapa|bagaimana|jangan|ini|ketika)\b/i.test(first)?2:0))):0;
+ const score=transcript?Math.min(100,35+Math.min(30,sentences.length*3)+Math.min(20,keywords.length*2)+(hasCTA?5:0)):Math.min(35,10+Math.min(25,keywords.length*2));
+ const sections=[
+ ['Identitas video',`Platform: ${platform}. Tautan: ${url||'Tidak diisi'}. Judul: ${title||'Belum diberikan'}.`],
+ ['Analisis judul',title?`Judul memiliki ${words(title).length} kata. Periksa apakah subjek utama muncul di awal, manfaat/konflik jelas, dan ada rasa ingin tahu tanpa menyesatkan.`:'Judul belum diberikan. Tambahkan judul asli untuk menilai kejelasan topik, daya tarik, dan kecocokan dengan isi.'],
+ ['Hook / pembukaan',transcript?`Perkiraan bagian awal berdasarkan transkrip: “${first}” Evaluasi: ${hasQuestion?'menggunakan pertanyaan untuk memancing rasa ingin tahu. ':'belum tampak pertanyaan pada bagian awal. '}${hookScore>=7?'Ada beberapa unsur pemancing perhatian.':'Perlu pembuka yang lebih spesifik, cepat, dan menjanjikan payoff.'}`:'Belum dapat dinilai. Masukkan transkrip 3–10 detik pertama atau deskripsikan adegan pembuka.'],
+ ['Storytelling',transcript?`Terdeteksi ${sentences.length} potongan kalimat. Susun alur menjadi: konteks → masalah/pertanyaan → perkembangan/bukti → klimaks → penyelesaian. Ini kerangka pemeriksaan, bukan klaim bahwa semua tahap sudah ada.`:'Belum dapat dinilai tanpa transkrip atau ringkasan isi.'],
+ ['Proses hingga akhir',transcript?`Bagian akhir yang terdeteksi: “${ending}” Periksa apakah akhir menjawab janji hook, memberi kesimpulan, dan mengarahkan penonton ke langkah berikutnya.`:'Tambahkan urutan adegan atau transkrip dari awal sampai akhir agar alur dapat dibedah.' ],
+ ['Retention / daya tahan penonton',transcript?`Cari perubahan visual/informasi secara berkala, hilangkan pengulangan, dan tempatkan payoff sebelum penonton kehilangan konteks. Data retensi aktual hanya tersedia dari analitik pemilik kanal.`:'Belum ada bahan untuk memetakan titik yang berpotensi membuat penonton pergi.'],
+ ['Deskripsi & CTA',desc?`Deskripsi berisi ${words(desc).length} kata. Pastikan dua kalimat awal menjelaskan nilai video, lalu tambahkan konteks, sumber bila perlu, dan ajakan bertindak yang relevan.`:'Deskripsi belum diberikan. Tempel deskripsi untuk evaluasi SEO dan CTA.'],
+ ['Kata kunci',keywords.length?'Kandidat kata kunci dari teks yang diberikan: '+keywords.join(', ')+'. Ini hasil ekstraksi kata, bukan data volume pencarian.':'Belum cukup teks untuk menemukan kandidat kata kunci.'],
+ ['Hashtag',keywords.length?'Contoh awal: '+keywords.slice(0,3).map(k=>'#'+k.replace(/[^a-z0-9]/gi,'')).join(' ') +'. Pilih hanya hashtag yang benar-benar relevan.':'Tambahkan deskripsi atau transkrip untuk menyusun hashtag relevan.'],
+ ['Rekomendasi pengembangan',`Perkuat janji pada 3–10 detik pertama, pastikan setiap bagian memberi informasi/visual baru, buat transisi yang menghubungkan rasa ingin tahu, dan tutup dengan payoff. ${hasCTA?'CTA terdeteksi pada bahan teks.':'Pertimbangkan CTA singkat dan alami.'}`]
+ ];
+ let html=`<div class="result"><div class="score">${score}/100</div><p class="muted">Kelengkapan bahan analisis — bukan prediksi viralitas atau skor performa video.</p></div>`;
+ sections.forEach(([h,p])=>html+=`<div class="result"><h3>${h}</h3><p>${escapeHtml(p)}</p></div>`);
+ $('reportContent').innerHTML=html; $('report').style.display='block'; $('report').scrollIntoView({behavior:'smooth'});
+ window.currentReport='VIDEO INTELLIGENCE AI\\n'+sections.map(([h,p])=>h+'\\n'+p).join('\\n\\n')+'\\n\\nKelengkapan bahan: '+score+'/100';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('analyzeBtn').addEventListener('click',makeReport);
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.currentReport||'');alert('Laporan disalin.')}catch(e){alert('Tidak dapat menyalin otomatis. Gunakan Unduh TXT.')}});
+$('downloadBtn').addEventListener('click',()=>{const b=new Blob([window.currentReport||''],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='laporan-analisis-video.txt';a.click();URL.revokeObjectURL(a.href);});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
